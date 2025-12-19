@@ -1,0 +1,26 @@
+[project]
+name = "macish-icons"
+version = "0.1.0"
+description = "Ubuntu App Icon Manager - Replace app icons using macOSIcons.com"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyGObject>=3.42",
+    "PyXDG>=0.27",
+    "Pillow>=9.0",
+    "requests>=2.28",
+]
+
+[project.scripts]
+macish-icons = "macish_icons.main:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
